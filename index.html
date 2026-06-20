@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>cowsie organic Dairy Farm – Fresh Farm Milk, Delivered to Your Door</title>
+<meta name="description" content="cowsie_rganic Dairy Farm – 100% pure, farm-fresh milk and dairy products delivered daily to your doorstep.">
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+  /* ─── TOKENS ─────────────────────────────────────── */
+  :root {
+    --white:   #FFFFFF;
+    --cream:   #F7F2E3;
+    --cream2:  #EDE6CC;
+    --green:   #2D6A2D;
+    --green2:  #3D8C3D;
+    --green3:  #1A4A1A;
+    --gold:    #D4A017;
+    --gold2:   #F5C842;
+    --brown:   #4A3728;
+    --text:    #2A2A2A;
+    --muted:   #666;
+    --radius:  12px;
+    --shadow:  0 4px 24px rgba(0,0,0,0.10);
+  }
+
+  /* ─── RESET ──────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--white); }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+
+  h1,h2,h3,h4 { font-family: 'Playfair Display', serif; line-height: 1.2; }
+
+  /* ─── NAV ────────────────────────────────────────── */
+  nav {
+    position: sticky; top: 0; z-index: 1000;
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(8px);
+    border-bottom: 2px solid var(--cream2);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .nav-logo-icon {
+    width: 42px; height: 42px; background: var(--green);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 1.2rem;
+  }
+  .nav-logo h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; color: var(--green3);
+    line-height: 1.1;
+  }
+  .nav-logo span { font-family:'Inter'; font-size:0.7rem; color:var(--muted); font-weight:500; display:block; }
+  .nav-links { display: flex; gap: 28px; align-items: center; }
+  .nav-links a { font-size: 0.87rem; font-weight: 500; color: var(--brown); transition: color .2s; }
+  .nav-links a:hover { color: var(--green); }
+  .nav-cta {
+    background: var(--green); color: #fff !important;
+    padding: 8px 20px; border-radius: 50px;
+    font-weight: 600 !important;
+  }
+  .nav-cta:hover { background: var(--green3) !important; color:#fff !important; }
+  .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; }
+  .hamburger span { display:block; width:24px; height:2px; background:var(--brown); border-radius:2px; }
+
+  /* ─── HERO ───────────────────────────────────────── */
+  #home {
+    min-height: 92vh;
+    background: linear-gradient(135deg, var(--green3) 0%, var(--green) 50%, #4CAF50 100%);
+    display: flex; align-items: center;
+    padding: 80px 5% 60px;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg-circles {
+    position: absolute; inset: 0; pointer-events: none;
+  }
+  .hero-bg-circles::before {
+    content:'';
+    position:absolute; right:-100px; top:-100px;
+    width:500px; height:500px;
+    border-radius:50%;
+    background: rgba(255,255,255,0.05);
+  }
+  .hero-bg-circles::after {
+    content:'';
+    position:absolute; left:-80px; bottom:-80px;
+    width:350px; height:350px;
+    border-radius:50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .hero-content { max-width: 600px; position:relative; z-index:1; }
+  .hero-badge {
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.3);
+    color:#fff; padding:6px 16px; border-radius:50px;
+    font-size:0.8rem; font-weight:600; letter-spacing:0.05em;
+    text-transform: uppercase; margin-bottom:24px;
+  }
+  .hero-badge i { color: var(--gold2); }
+  .hero-content h1 {
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    color: #fff;
+    margin-bottom: 20px;
+    line-height: 1.15;
+  }
+  .hero-content h1 em { color: var(--gold2); font-style:normal; }
+  .hero-content p {
+    color: rgba(255,255,255,0.85);
+    font-size: 1.1rem; line-height: 1.7;
+    margin-bottom: 36px; max-width:480px;
+  }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold2); color: var(--green3);
+    padding: 14px 32px; border-radius: 50px;
+    font-weight: 700; font-size: 0.95rem;
+    transition: transform .2s, box-shadow .2s;
+    display:inline-flex; align-items:center; gap:8px;
+    border: none; cursor: pointer;
+  }
+  .btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(0,0,0,0.2); }
+  .btn-outline {
+    background: transparent; color: #fff;
+    border: 2px solid rgba(255,255,255,0.6);
+    padding: 12px 30px; border-radius: 50px;
+    font-weight: 600; font-size: 0.95rem;
+    transition: all .2s; cursor: pointer;
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn-outline:hover { background:rgba(255,255,255,0.1); border-color:#fff; }
+  .hero-stats {
+    display:flex; gap:32px; margin-top:48px;
+  }
+  .hero-stat { color: rgba(255,255,255,0.9); }
+  .hero-stat strong { display:block; font-size:1.8rem; font-family:'Playfair Display',serif; color:#fff; }
+  .hero-stat span { font-size:0.78rem; text-transform:uppercase; letter-spacing:0.06em; opacity:0.75; }
+
+  /* Hero right side illustration panel */
+  .hero-visual {
+    position:absolute; right:5%; top:50%; transform:translateY(-50%);
+    width:min(420px,40vw);
+    display:flex; flex-direction:column; gap:16px;
+    z-index:1;
+  }
+  .hero-card {
+    background:rgba(255,255,255,0.12);
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:16px; padding:20px;
+    backdrop-filter:blur(12px);
+    color:#fff;
+    display:flex; align-items:center; gap:14px;
+  }
+  .hero-card-icon {
+    width:48px; height:48px; background:rgba(255,255,255,0.2);
+    border-radius:12px; display:flex; align-items:center; justify-content:center;
+    font-size:1.4rem; flex-shrink:0;
+  }
+  .hero-card h4 { font-family:'Inter'; font-size:0.95rem; font-weight:600; margin-bottom:3px; }
+  .hero-card p { font-size:0.78rem; opacity:0.8; }
+
+  /* ─── SECTION COMMON ─────────────────────────────── */
+  section { padding: 80px 5%; }
+  .section-label {
+    font-size:0.75rem; font-weight:700; letter-spacing:0.12em;
+    text-transform:uppercase; color:var(--green);
+    margin-bottom:10px;
+  }
+  .section-title {
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    color: var(--green3); margin-bottom: 16px;
+  }
+  .section-sub {
+    color: var(--muted); font-size:1rem; line-height:1.7; max-width:580px;
+  }
+  .section-head { margin-bottom:52px; }
+  .section-head.center { text-align:center; }
+  .section-head.center .section-sub { margin: 0 auto; }
+
+  /* ─── DIVIDER RIBBON ─────────────────────────────── */
+  .ribbon {
+    height: 60px;
+    background: var(--cream);
+    clip-path: polygon(0 0, 100% 30%, 100% 100%, 0 100%);
+    margin-top:-2px;
+  }
+  .ribbon.reverse {
+    clip-path: polygon(0 30%, 100% 0, 100% 100%, 0 100%);
+    background: var(--white);
+  }
+  .ribbon.green {
+    background: var(--green);
+    clip-path: polygon(0 0, 100% 30%, 100% 100%, 0 100%);
+  }
+
+  /* ─── ABOUT ──────────────────────────────────────── */
+  #about { background: var(--cream); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 60px; align-items: center;
+  }
+  .about-img-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .about-img {
+    border-radius: 12px; overflow:hidden;
+    background: var(--cream2);
+    aspect-ratio: 1; display:flex; align-items:center; justify-content:center;
+    font-size:4rem;
+  }
+  .about-img.tall { grid-row: span 2; aspect-ratio: auto; min-height:280px; }
+  .values-row {
+    display:flex; gap:24px; margin-top:32px; flex-wrap:wrap;
+  }
+  .value-chip {
+    display:flex; align-items:center; gap:8px;
+    background:#fff; border:1px solid var(--cream2);
+    padding:8px 16px; border-radius:50px;
+    font-size:0.83rem; font-weight:600; color:var(--green3);
+  }
+  .value-chip i { color:var(--green); }
+
+  /* ─── OFFERS BANNER ──────────────────────────────── */
+  .offers-banner {
+    background: linear-gradient(135deg, var(--green3), var(--green));
+    padding: 48px 5%;
+    display:flex; align-items:center; justify-content:space-between;
+    gap:24px; flex-wrap:wrap;
+  }
+  .offers-tag {
+    background: var(--gold2); color:var(--green3);
+    font-weight:800; font-size:0.72rem; letter-spacing:0.1em;
+    text-transform:uppercase; padding:4px 12px; border-radius:4px;
+    display:inline-block; margin-bottom:12px;
+  }
+  .offers-banner h2 { color:#fff; font-size:clamp(1.5rem,3vw,2.2rem); margin-bottom:8px; }
+  .offers-banner p { color:rgba(255,255,255,0.8); font-size:0.95rem; }
+  .offer-cards { display:flex; gap:16px; flex-wrap:wrap; }
+  .offer-card {
+    background:rgba(255,255,255,0.12);
+    border:1px solid rgba(255,255,255,0.25);
+    padding:16px 20px; border-radius:12px;
+    min-width:170px; text-align:center;
+  }
+  .offer-card .offer-pct { font-size:2rem; font-weight:800; color:var(--gold2); display:block; }
+  .offer-card p { color:rgba(255,255,255,0.85); font-size:0.82rem; margin-top:4px; }
+  .offer-card small { color:rgba(255,255,255,0.55); font-size:0.7rem; }
+
+  /* ─── PRODUCTS ───────────────────────────────────── */
+  #products { background: var(--white); }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 24px;
+  }
+  .product-card {
+    background: var(--cream); border-radius: var(--radius);
+    overflow: hidden; transition: transform .25s, box-shadow .25s;
+    border: 1px solid var(--cream2);
+  }
+  .product-card:hover { transform:translateY(-6px); box-shadow: var(--shadow); }
+  .product-emoji {
+    background: linear-gradient(135deg,var(--cream2),var(--cream));
+    padding:32px; font-size:3.5rem; text-align:center;
+    border-bottom:1px solid var(--cream2);
+  }
+  .product-body { padding:20px; }
+  .product-body h3 { font-size:1.15rem; color:var(--green3); margin-bottom:6px; }
+  .product-body p { font-size:0.82rem; color:var(--muted); line-height:1.6; margin-bottom:14px; }
+  .product-footer {
+    display:flex; align-items:center; justify-content:space-between;
+    flex-wrap:wrap; gap:10px;
+  }
+  .product-price { font-size:1.3rem; font-weight:700; color:var(--green); font-family:'Playfair Display',serif; }
+  .product-price span { font-size:0.75rem; color:var(--muted); font-family:'Inter'; font-weight:400; }
+  .product-qty select {
+    border:1px solid var(--cream2); background:#fff;
+    padding:6px 10px; border-radius:8px;
+    font-size:0.8rem; color:var(--brown); cursor:pointer;
+  }
+  .badge-fresh {
+    display:inline-block; background:var(--green); color:#fff;
+    font-size:0.65rem; font-weight:700; padding:2px 8px;
+    border-radius:4px; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:8px;
+  }
+
+  /* ─── WHY CHOOSE US ──────────────────────────────── */
+  #why { background: var(--cream); }
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 28px;
+  }
+  .why-card {
+    background: #fff; border-radius: var(--radius);
+    padding: 32px 24px; text-align:center;
+    border: 1px solid var(--cream2);
+    transition: box-shadow .25s, transform .25s;
+  }
+  .why-card:hover { box-shadow:var(--shadow); transform:translateY(-4px); }
+  .why-icon {
+    width: 64px; height:64px; border-radius:50%;
+    background: linear-gradient(135deg,var(--green),var(--green2));
+    display:flex; align-items:center; justify-content:center;
+    margin:0 auto 18px; font-size:1.6rem; color:#fff;
+  }
+  .why-card h4 { font-family:'Inter'; font-size:0.95rem; font-weight:700; color:var(--green3); margin-bottom:8px; }
+  .why-card p { font-size:0.82rem; color:var(--muted); line-height:1.6; }
+
+  /* ─── TESTIMONIALS ───────────────────────────────── */
+  #testimonials { background: var(--white); }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 24px;
+  }
+  .testimonial-card {
+    background:var(--cream); border-radius:var(--radius);
+    padding:28px; border:1px solid var(--cream2);
+    position:relative;
+  }
+  .testimonial-card::before {
+    content:'"'; font-family:'Playfair Display',serif;
+    font-size:5rem; color:var(--green); opacity:0.15;
+    position:absolute; top:10px; left:16px; line-height:1;
+  }
+  .stars { color:var(--gold); font-size:0.9rem; margin-bottom:12px; letter-spacing:2px; }
+  .testimonial-card p { font-size:0.9rem; color:var(--brown); line-height:1.7; margin-bottom:18px; position:relative; }
+  .reviewer { display:flex; align-items:center; gap:12px; }
+  .reviewer-avatar {
+    width:44px; height:44px; border-radius:50%;
+    background: linear-gradient(135deg,var(--green),var(--green2));
+    display:flex; align-items:center; justify-content:center;
+    color:#fff; font-weight:700; font-size:1rem; flex-shrink:0;
+  }
+  .reviewer-info strong { display:block; font-size:0.9rem; color:var(--green3); }
+  .reviewer-info span { font-size:0.75rem; color:var(--muted); }
+
+  /* ─── ORDER FORM ─────────────────────────────────── */
+  #order { background: var(--cream); }
+  .order-grid { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:start; }
+  .order-info h3 { font-size:1.4rem; color:var(--green3); margin-bottom:12px; }
+  .order-info p { color:var(--muted); line-height:1.7; margin-bottom:24px; }
+  .order-steps { list-style:none; display:flex; flex-direction:column; gap:14px; }
+  .order-steps li {
+    display:flex; align-items:center; gap:14px;
+    font-size:0.88rem; color:var(--brown);
+  }
+  .step-num {
+    width:32px; height:32px; border-radius:50%;
+    background:var(--green); color:#fff;
+    font-weight:700; font-size:0.85rem;
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+
+  /* ─── FORMS (order + contact) ────────────────────── */
+  .form-card {
+    background:#fff; border-radius:var(--radius);
+    padding:36px; box-shadow:var(--shadow);
+    border: 1px solid var(--cream2);
+  }
+  .form-card h3 { font-size:1.3rem; color:var(--green3); margin-bottom:24px; }
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .form-group { margin-bottom:18px; }
+  .form-group label {
+    display:block; font-size:0.82rem; font-weight:600;
+    color:var(--brown); margin-bottom:6px;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width:100%; padding:12px 14px;
+    border:1.5px solid var(--cream2); border-radius:8px;
+    font-size:0.9rem; color:var(--text); background:#fff;
+    font-family:'Inter',sans-serif;
+    transition: border-color .2s;
+    outline:none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color:var(--green);
+  }
+  .form-group textarea { resize:vertical; min-height:110px; }
+  .btn-submit {
+    width:100%; background:var(--green); color:#fff;
+    padding:14px; border:none; border-radius:50px;
+    font-size:0.95rem; font-weight:700; cursor:pointer;
+    transition: background .2s, transform .2s;
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    font-family:'Inter',sans-serif;
+  }
+  .btn-submit:hover { background:var(--green3); transform:translateY(-1px); }
+  .btn-wa {
+    width:100%; background:#25D366; color:#fff;
+    padding:14px; border:none; border-radius:50px;
+    font-size:0.95rem; font-weight:700; cursor:pointer;
+    transition: background .2s; margin-top:12px;
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    font-family:'Inter',sans-serif;
+  }
+  .btn-wa:hover { background:#1da851; }
+
+  /* ─── CONTACT ────────────────────────────────────── */
+  #contact { background:var(--white); }
+  .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:start; }
+  .contact-info h3 { font-size:1.3rem; color:var(--green3); margin-bottom:16px; }
+  .contact-details { list-style:none; display:flex; flex-direction:column; gap:18px; margin-bottom:32px; }
+  .contact-details li { display:flex; align-items:flex-start; gap:14px; font-size:0.9rem; color:var(--brown); line-height:1.5; }
+  .contact-icon {
+    width:36px; height:36px; border-radius:8px;
+    background:var(--cream); border:1px solid var(--cream2);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--green); flex-shrink:0;
+  }
+  .map-embed { border-radius:12px; overflow:hidden; border:1px solid var(--cream2); }
+  .map-embed iframe { width:100%; height:240px; border:0; display:block; }
+
+  /* ─── FOOTER ─────────────────────────────────────── */
+  footer {
+    background:var(--green3); color:rgba(255,255,255,0.85);
+    padding:60px 5% 28px;
+  }
+  .footer-grid {
+    display:grid; grid-template-columns:2fr 1fr 1fr 1fr;
+    gap:40px; margin-bottom:48px;
+  }
+  .footer-brand h3 {
+    font-family:'Playfair Display',serif;
+    font-size:1.4rem; color:#fff; margin-bottom:12px;
+  }
+  .footer-brand p { font-size:0.85rem; line-height:1.7; margin-bottom:20px; }
+  .social-links { display:flex; gap:10px; }
+  .social-link {
+    width:36px; height:36px; border-radius:8px;
+    background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.15);
+    display:flex; align-items:center; justify-content:center;
+    color:#fff; font-size:0.9rem; transition:background .2s;
+  }
+  .social-link:hover { background:var(--green2); }
+  footer h4 { color:#fff; font-family:'Inter'; font-size:0.85rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:18px; }
+  footer ul { list-style:none; display:flex; flex-direction:column; gap:10px; }
+  footer ul li a { font-size:0.84rem; color:rgba(255,255,255,0.7); transition:color .2s; }
+  footer ul li a:hover { color:#fff; }
+  .footer-bottom {
+    border-top:1px solid rgba(255,255,255,0.12);
+    padding-top:24px;
+    display:flex; align-items:center; justify-content:space-between;
+    font-size:0.8rem; color:rgba(255,255,255,0.5);
+    flex-wrap:wrap; gap:12px;
+  }
+
+  /* ─── WHATSAPP FLOAT ─────────────────────────────── */
+  .wa-float {
+    position:fixed; bottom:28px; right:28px; z-index:9999;
+    width:56px; height:56px; border-radius:50%;
+    background:#25D366;
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.6rem; color:#fff;
+    box-shadow:0 4px 20px rgba(37,211,102,0.5);
+    transition:transform .2s, box-shadow .2s;
+    cursor:pointer;
+  }
+  .wa-float:hover { transform:scale(1.1); box-shadow:0 6px 28px rgba(37,211,102,0.6); }
+  .wa-tooltip {
+    position:absolute; right:66px; top:50%; transform:translateY(-50%);
+    background:var(--green3); color:#fff;
+    padding:6px 12px; border-radius:8px; font-size:0.78rem; font-weight:600;
+    white-space:nowrap;
+    opacity:0; pointer-events:none; transition:opacity .2s;
+  }
+  .wa-float:hover .wa-tooltip { opacity:1; }
+
+  /* ─── SUCCESS TOAST ──────────────────────────────── */
+  .toast {
+    position:fixed; bottom:28px; left:50%; transform:translateX(-50%) translateY(100px);
+    background:var(--green); color:#fff;
+    padding:14px 28px; border-radius:50px;
+    font-weight:600; font-size:0.9rem;
+    box-shadow:var(--shadow); z-index:9998;
+    transition:transform .4s; pointer-events:none;
+  }
+  .toast.show { transform:translateX(-50%) translateY(0); }
+
+  /* ─── MOBILE NAV ─────────────────────────────────── */
+  .mobile-nav {
+    display:none; flex-direction:column; gap:0;
+    position:absolute; top:68px; left:0; right:0;
+    background:#fff; border-bottom:2px solid var(--cream2);
+    padding:12px 0; z-index:999;
+  }
+  .mobile-nav a {
+    padding:12px 5%; font-size:0.9rem; font-weight:500;
+    color:var(--brown); border-bottom:1px solid var(--cream);
+    display:block;
+  }
+  .mobile-nav a:last-child { border-bottom:none; }
+  .mobile-nav.open { display:flex; }
+
+  /* ─── RESPONSIVE ─────────────────────────────────── */
+  @media (max-width: 900px) {
+    .hero-visual { display:none; }
+    .about-grid, .order-grid, .contact-grid { grid-template-columns:1fr; }
+    .footer-grid { grid-template-columns:1fr 1fr; }
+    .form-row { grid-template-columns:1fr; }
+    nav .nav-links { display:none; }
+    .hamburger { display:flex; }
+    section { padding:60px 5%; }
+  }
+  @media (max-width:600px) {
+    .footer-grid { grid-template-columns:1fr; }
+    .hero-stats { gap:20px; }
+    .offer-cards { flex-direction:column; }
+    .offers-banner { flex-direction:column; }
+    .why-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ───────────────────────────────────────────────────
+     NAVIGATION
+──────────────────────────────────────────────────── -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-icon"><i class="fas fa-leaf"></i></div>
+    <h3>cowsie Organic<span>Dairy Farm</span></h3>
+  </div>
+  <div class="nav-links">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#products">Products</a>
+    <a href="#why">Why Us</a>
+    <a href="#testimonials">Reviews</a>
+    <a href="#order" class="nav-cta">Order Now</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-nav" id="mobileNav">
+  <a href="#home" onclick="toggleMenu()">Home</a>
+  <a href="#about" onclick="toggleMenu()">About Us</a>
+  <a href="#products" onclick="toggleMenu()">Products</a>
+  <a href="#why" onclick="toggleMenu()">Why Choose Us</a>
+  <a href="#testimonials" onclick="toggleMenu()">Testimonials</a>
+  <a href="#order" onclick="toggleMenu()">Order Now</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+</div>
+
+<!-- ───────────────────────────────────────────────────
+     HERO
+──────────────────────────────────────────────────── -->
+<section id="home">
+  <div class="hero-bg-circles"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><i class="fas fa-star"></i> Trusted by 1200+ Families</div>
+    <h1>Fresh Farm Milk,<br><em>Delivered to<br>Your Door</em></h1>
+    <p>Pure, natural, and hygienically packaged dairy straight from our green meadows — every single morning before sunrise.</p>
+    <div class="hero-btns">
+      <a href="#order" class="btn-primary"><i class="fas fa-shopping-cart"></i> Order Now</a>
+      <a href="#contact" class="btn-outline"><i class="fas fa-phone"></i> Contact Us</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><strong>15+</strong><span>Years of Farming</span></div>
+      <div class="hero-stat"><strong>200+</strong><span>Happy Cows</span></div>
+      <div class="hero-stat"><strong>1200+</strong><span>Daily Deliveries</span></div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-card">
+      <div class="hero-card-icon">🥛</div>
+      <div>
+        <h4>Daily Fresh Milk</h4>
+        <p>Collected at 4 AM, at your door by 7 AM</p>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-icon">🌿</div>
+      <div>
+        <h4>100% Natural</h4>
+        <p>Zero preservatives, zero additives, zero compromise</p>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-icon">🏡</div>
+      <div>
+        <h4>Doorstep Delivery</h4>
+        <p>Daily, weekly, or one-time — you choose</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────────────────────────────────
+     ABOUT
+──────────────────────────────────────────────────── -->
+<div class="ribbon" style="background:var(--cream); clip-path:polygon(0 0,100% 40%,100% 100%,0 100%); height:50px;"></div>
+<section id="about" style="background:var(--cream); padding-top:20px;">
+  <div class="about-grid">
+    <div class="about-img-grid">
+      <div class="about-img tall" style="font-size:7rem; background:linear-gradient(135deg,#d4f0d4,#a8dba8); border-radius:12px;">🐄</div>
+      <div class="about-img" style="background:linear-gradient(135deg,#fff8e1,#ffe082);">🌾</div>
+      <div class="about-img" style="background:linear-gradient(135deg,#e8f5e9,#c8e6c9);">🥛</div>
+    </div>
+    <div>
+      <p class="section-label">Our Story</p>
+      <h2 class="section-title">Three Generations of Pure Dairy Tradition</h2>
+      <p style="color:var(--muted);line-height:1.8;margin-bottom:16px;">
+        cowsie organic Dairy Farm was founded in 1998 by the Sharma family on 40 acres of lush farmland in rural Morena. What started as a small herd of 12 cows is today a thriving farm with over 200 carefully nurtured, grass-fed Gir and Holstein cows.
+      </p>
+      <p style="color:var(--muted);line-height:1.8;margin-bottom:28px;">
+        We believe milk should taste the way nature intended — rich, pure, and full of goodness. Every drop that leaves our farm is collected before dawn, chilled immediately, and delivered fresh to your family with complete transparency and love.
+      </p>
+      <div class="values-row">
+        <div class="value-chip"><i class="fas fa-check-circle"></i> 100% Pure</div>
+        <div class="value-chip"><i class="fas fa-leaf"></i> Natural & Organic</div>
+        <div class="value-chip"><i class="fas fa-shield-alt"></i> Hygienic Packaging</div>
+        <div class="value-chip"><i class="fas fa-heart"></i> Ethically Raised</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────────────────────────────────
+     OFFERS BANNER
+──────────────────────────────────────────────────── -->
+<div class="offers-banner">
+  <div>
+    <span class="offers-tag">🎉 Limited Time Offers</span>
+    <h2>Monsoon Special — Celebrate the Season!</h2>
+    <p>Subscribe this month and enjoy exclusive discounts on our premium dairy range.</p>
+  </div>
+  <div class="offer-cards">
+    <div class="offer-card">
+      <span class="offer-pct">20%</span>
+      <p>Off Monthly Subscription</p>
+      <small>Use code: MONSOON20</small>
+    </div>
+    <div class="offer-card">
+      <span class="offer-pct">FREE</span>
+      <p>1-Week Trial Pack</p>
+      <small>New customers only</small>
+    </div>
+    <div class="offer-card">
+      <span class="offer-pct">🧈</span>
+      <p>New! A2 Ghee Launched</p>
+      <small>Limited stock available</small>
+    </div>
+  </div>
+</div>
+
+<!-- ───────────────────────────────────────────────────
+     PRODUCTS
+──────────────────────────────────────────────────── -->
+<section id="products">
+  <div class="section-head center">
+    <p class="section-label">Our Products</p>
+    <h2 class="section-title">Farm Fresh Dairy Range</h2>
+    <p class="section-sub">From our pastures to your pantry — every product made with care, purity, and generations of expertise.</p>
+  </div>
+  <div class="products-grid">
+
+    <div class="product-card">
+      <div class="product-emoji">🥛</div>
+      <div class="product-body">
+        <span class="badge-fresh">Bestseller</span>
+        <h3>Full Cream Milk</h3>
+        <p>Rich and creamy, full-fat milk from our A2 Gir cows. Perfect for chai, cooking, and drinking fresh.</p>
+        <div class="product-footer">
+          <div class="product-price">₹70 <span>/ litre</span></div>
+          <select class="product-qty"><option>500 ml</option><option>1 Litre</option><option>2 Litres</option></select>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-emoji">🍶</div>
+      <div class="product-body">
+        <h3>Toned Milk</h3>
+        <p>Low-fat milk, rich in protein and nutrients. Ideal for health-conscious families and children.</p>
+        <div class="product-footer">
+          <div class="product-price">₹55 <span>/ litre</span></div>
+          <select class="product-qty"><option>500 ml</option><option>1 Litre</option><option>2 Litres</option></select>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-emoji">🧀</div>
+      <div class="product-body">
+        <span class="badge-fresh">Fresh Daily</span>
+        <h3>Fresh Paneer</h3>
+        <p>Soft, homemade-style paneer set fresh every morning. No preservatives or starch added.</p>
+        <div class="product-footer">
+          <div class="product-price">₹380 <span>/ kg</span></div>
+          <select class="product-qty"><option>250g</option><option>500g</option><option>1 kg</option></select>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-emoji">✨</div>
+      <div class="product-body">
+        <span class="badge-fresh">New</span>
+        <h3>A2 Desi Ghee</h3>
+        <p>Traditionally bilona-churned ghee from Gir cow milk. Aromatic, golden, and medicinal.</p>
+        <div class="product-footer">
+          <div class="product-price">₹850 <span>/ 500ml</span></div>
+          <select class="product-qty"><option>250 ml</option><option>500 ml</option><option>1 Litre</option></select>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-emoji">🫙</div>
+      <div class="product-body">
+        <h3>Natural Curd (Dahi)</h3>
+        <p>Set overnight in traditional clay pots. Thick, probiotic-rich, and naturally sweet.</p>
+        <div class="product-footer">
+          <div class="product-price">₹60 <span>/ 400g</span></div>
+          <select class="product-qty"><option>200g</option><option>400g</option><option>1 kg</option></select>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-emoji">🧈</div>
+      <div class="product-body">
+        <h3>White Butter</h3>
+        <p>Unsalted, creamy butter hand-churned from fresh cream. Spread it, cook it, love it.</p>
+        <div class="product-footer">
+          <div class="product-price">₹180 <span>/ 200g</span></div>
+          <select class="product-qty"><option>100g</option><option>200g</option><option>500g</option></select>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ───────────────────────────────────────────────────
+     WHY CHOOSE US
+──────────────────────────────────────────────────── -->
+<section id="why" style="background:var(--cream);">
+  <div class="section-head center">
+    <p class="section-label">Why Choose Us</p>
+    <h2 class="section-title">The cowsie organic Promise</h2>
+    <p class="section-sub">We don't just deliver milk — we deliver trust, freshness, and a healthier life for your family.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon"><i class="fas fa-certificate"></i></div>
+      <h4>100% Pure Milk</h4>
+      <p>No water, no powder, no adulteration. What comes from the cow goes straight to your home.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon"><i class="fas fa-sun"></i></div>
+      <h4>Farm Fresh Daily</h4>
+      <p>Collected before 5 AM, chilled, and dispatched. You receive same-day fresh milk, every day.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon"><i class="fas fa-box"></i></div>
+      <h4>Hygienic Packaging</h4>
+      <p>FSSAI-compliant, food-grade sealed pouches and glass bottles. Handled with gloves and care.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon"><i class="fas fa-motorcycle"></i></div>
+      <h4>Doorstep Delivery</h4>
+      <p>Before 7 AM, at your door. Reliable, punctual, and available 365 days a year.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon"><i class="fas fa-ban"></i></div>
+      <h4>No Preservatives</h4>
+      <p>Absolutely zero added chemicals, hormones, or antibiotics. As pure as nature intended.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────────────────────────────────
+     TESTIMONIALS
+──────────────────────────────────────────────────── -->
+<section id="testimonials">
+  <div class="section-head center">
+    <p class="section-label">Customer Love</p>
+    <h2 class="section-title">What Families Are Saying</h2>
+    <p class="section-sub">Real words from real customers who've tasted the cowsie organic difference.</p>
+  </div>
+  <div class="testimonials-grid">
+
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p>The chai I make with cowsie organic milk tastes like it used to at my grandmother's house. You can actually feel the creaminess. Been a subscriber for 8 months now!</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">P</div>
+        <div class="reviewer-info">
+          <strong>Priya Venkatesh</strong>
+          <span>JP Nagar, Bengaluru</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p>We switched to cowsie organic 6 months ago and honestly the difference is huge. The paneer especially is outstanding — soft, fresh, and I can use it the same day it's delivered.</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">R</div>
+        <div class="reviewer-info">
+          <strong>Rajan & Meena Iyer</strong>
+          <span>Koramangala, Bengaluru</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="stars">★★★★☆</div>
+      <p>As a fitness enthusiast, I care a lot about what I consume. Toned milk from cowsie organicw is my daily staple — protein-rich, fresh, and arrives before my morning workout!</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">A</div>
+        <div class="reviewer-info">
+          <strong>Arjun Sharma</strong>
+          <span>Indiranagar, Bengaluru</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p>The A2 Ghee is absolutely divine. I've used it in my baby's food and knowing it's pure and traditional gives me peace of mind. Customer service is also very responsive!</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">S</div>
+        <div class="reviewer-info">
+          <strong>Sunita Kulkarni</strong>
+          <span>Jayanagar, Bengaluru</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ───────────────────────────────────────────────────
+     ORDER FORM
+──────────────────────────────────────────────────── -->
+<section id="order" style="background:var(--cream);">
+  <div class="section-head">
+    <p class="section-label">Place an Order</p>
+    <h2 class="section-title">Start Your Fresh Milk Journey</h2>
+  </div>
+  <div class="order-grid">
+    <div class="order-info">
+      <h3>Simple 3-Step Ordering</h3>
+      <p>Fill the form and we'll confirm your delivery schedule via WhatsApp call within 2 hours. No upfront payment needed — pay on delivery!</p>
+      <ul class="order-steps">
+        <li><span class="step-num">1</span> Fill in your details and select your product</li>
+        <li><span class="step-num">2</span> Choose your delivery frequency</li>
+        <li><span class="step-num">3</span> Submit — we'll call to confirm by 10 AM</li>
+      </ul>
+      <div style="margin-top:32px; padding:20px; background:#fff; border-radius:12px; border:1px solid var(--cream2);">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+          <i class="fas fa-phone" style="color:var(--green);"></i>
+          <strong style="color:var(--green3);">Call / WhatsApp</strong>
+        </div>
+        <p style="font-size:1.1rem;font-weight:700;color:var(--green);">+91 98765 43210</p>
+        <p style="font-size:0.82rem;color:var(--muted);margin-top:4px;">Mon–Sat: 6 AM – 8 PM · Sun: 6 AM – 12 PM</p>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <h3>📋 Order Form</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name *</label>
+          <input type="text" id="ord-name" placeholder="Full name" required>
+        </div>
+        <div class="form-group">
+          <label>Phone Number *</label>
+          <input type="tel" id="ord-phone" placeholder="+91 00000 00000" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Delivery Address *</label>
+        <input type="text" id="ord-address" placeholder="House/Flat, Street, Area, City, PIN">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Product *</label>
+          <select id="ord-product">
+            <option value="">Select product...</option>
+            <option>Full Cream Milk</option>
+            <option>Toned Milk</option>
+            <option>Fresh Paneer</option>
+            <option>A2 Desi Ghee</option>
+            <option>Natural Curd</option>
+            <option>White Butter</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Quantity</label>
+          <input type="text" id="ord-qty" placeholder="e.g. 1 Litre / 500g">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Delivery Frequency *</label>
+        <select id="ord-freq">
+          <option value="">Select frequency...</option>
+          <option>Daily</option>
+          <option>Weekly (specify days)</option>
+          <option>One-time</option>
+        </select>
+      </div>
+      <button class="btn-submit" onclick="submitOrder()"><i class="fas fa-paper-plane"></i> Submit Order</button>
+      <button class="btn-wa" onclick="orderViaWhatsApp()"><i class="fab fa-whatsapp"></i> Order via WhatsApp Instead</button>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────────────────────────────────
+     CONTACT
+──────────────────────────────────────────────────── -->
+<section id="contact">
+  <div class="section-head">
+    <p class="section-label">Get in Touch</p>
+    <h2 class="section-title">We'd Love to Hear From You</h2>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3>Contact Information</h3>
+      <ul class="contact-details">
+        <li>
+          <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div><strong>Farm Address</strong><br>cowsie organic Dairy Farm, Survey No. 42,<br>Hoskote Taluk, Bengaluru Rural, Madhya Pradesh – 476004</div>
+        </li>
+        <li>
+          <div class="contact-icon"><i class="fas fa-phone"></i></div>
+          <div><strong>Phone / WhatsApp</strong><br>+91 98765 43210</div>
+        </li>
+        <li>
+          <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+          <div><strong>Email</strong><br>cowsie_organic@dairy.in</div>
+        </li>
+        <li>
+          <div class="contact-icon"><i class="fas fa-clock"></i></div>
+          <div><strong>Working Hours</strong><br>Mon–Sat: 6 AM – 8 PM · Sun: 6 AM – Noon</div>
+        </li>
+      </ul>
+      <div class="map-embed">
+        <!-- Google Maps embed — replace src with your farm's embed URL -->
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3886.9!2d77.7975!3d13.0700!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTPCsDA0JzEyLjAiTiA3N8KwNDcnNTEuMCJF!5e0!3m2!1sen!2sin!4v1234567890"
+          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <h3>💬 Send Us a Message</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Name</label>
+          <input type="text" id="con-name" placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" id="con-phone" placeholder="+91 00000 00000">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="con-email" placeholder="you@example.com">
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea id="con-msg" placeholder="How can we help you?"></textarea>
+      </div>
+      <button class="btn-submit" onclick="submitContact()"><i class="fas fa-paper-plane"></i> Send Message</button>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────────────────────────────────
+     FOOTER
+──────────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>🌿 cowsie organic Dairy Farm</h3>
+      <p>Three generations of pure dairy tradition. Delivering farm-fresh milk and dairy products to Morena families since 1998.</p>
+<!--      <p style="font-size:0.82rem;margin-bottom:16px;color:rgba(255,255,255,0.55);">FSSAI Lic. No. 10018042001234</p>-->
+      <div class="social-links">
+        <a href="https://www.instagram.com/cowsie_organic/" class="social-link" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="social-link" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+<!--        <a href="https://wa.me/919876543210" class="social-link" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>-->
+        <a href="#" class="social-link" title="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#why">Why Choose Us</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Products</h4>
+      <ul>
+        <li><a href="#products">Full Cream Milk</a></li>
+        <li><a href="#products">Toned Milk</a></li>
+        <li><a href="#products">Fresh Paneer</a></li>
+        <li><a href="#products">A2 Desi Ghee</a></li>
+        <li><a href="#products">Natural Curd</a></li>
+        <li><a href="#products">White Butter</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Get in Touch</h4>
+      <ul>
+        <li><a href="tel:+919876543210"><i class="fas fa-phone" style="width:14px;margin-right:6px;"></i>+91 98765 xxxxx</a></li>
+        <li><a href="https://wa.me/919876543210"><i class="fab fa-whatsapp" style="width:14px;margin-right:6px;"></i>WhatsApp Us</a></li>
+        <li><a href="mailto:cowsie_organic@dairy.in"><i class="fas fa-envelope" style="width:14px;margin-right:6px;"></i>cowsie_organic@dairy.in</a></li>
+        <li><a href="#order" style="margin-top:8px;display:inline-block;background:var(--gold);color:var(--green3)!important;padding:8px 16px;border-radius:50px;font-weight:700;font-size:0.82rem;">📦 Order Now</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 cowsie organic Dairy Farm. All rights reserved.</span>
+    <span>Made with ❤️ for fresher mornings</span>
+  </div>
+</footer>
+
+<!-- ───────────────────────────────────────────────────
+     WHATSAPP FLOAT BUTTON
+──────────────────────────────────────────────────── -->
+<a class="wa-float" href="https://wa.me/919876543210?text=Hi%20GreenMeadow%20Dairy!%20I'd%20like%20to%20enquire%20about%20your%20milk%20products." target="_blank" title="Chat on WhatsApp">
+  <span class="wa-tooltip">Chat with us!</span>
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- Toast notification -->
+<div class="toast" id="toast"></div>
+
+<!-- ───────────────────────────────────────────────────
+     JAVASCRIPT
+──────────────────────────────────────────────────── -->
+<script>
+  /* Mobile nav toggle */
+  function toggleMenu() {
+    document.getElementById('mobileNav').classList.toggle('open');
+  }
+
+  /* Toast helper */
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3500);
+  }
+
+  /* Order via WhatsApp */
+  function orderViaWhatsApp() {
+    const name    = document.getElementById('ord-name').value.trim();
+    const phone   = document.getElementById('ord-phone').value.trim();
+    const address = document.getElementById('ord-address').value.trim();
+    const product = document.getElementById('ord-product').value;
+    const qty     = document.getElementById('ord-qty').value.trim();
+    const freq    = document.getElementById('ord-freq').value;
+
+    if (!name || !phone || !product) {
+      showToast('⚠️ Please fill Name, Phone & Product first');
+      return;
+    }
+
+    const msg = encodeURIComponent(
+      `🥛 *New Order – GreenMeadow Dairy*\n` +
+      `-----------------------------------\n` +
+      `👤 Name: ${name}\n` +
+      `📞 Phone: ${phone}\n` +
+      `📍 Address: ${address || 'Not provided'}\n` +
+      `🛒 Product: ${product}\n` +
+      `📦 Quantity: ${qty || 'Not specified'}\n` +
+      `🗓️ Frequency: ${freq || 'Not specified'}\n` +
+      `-----------------------------------\n` +
+      `Please confirm my order. Thank you!`
+    );
+    window.open(`https://wa.me/919876543210?text=${msg}`, '_blank');
+  }
+
+  /* Order form submit (opens WhatsApp) */
+  function submitOrder() {
+    const name = document.getElementById('ord-name').value.trim();
+    const phone = document.getElementById('ord-phone').value.trim();
+    const product = document.getElementById('ord-product').value;
+
+    if (!name || !phone || !product) {
+      showToast('⚠️ Please fill in all required fields');
+      return;
+    }
+    // In production: integrate EmailJS here
+    // For now, redirect to WhatsApp with the same data
+    orderViaWhatsApp();
+  }
+
+  /* Contact form submit */
+  function submitContact() {
+    const name  = document.getElementById('con-name').value.trim();
+    const email = document.getElementById('con-email').value.trim();
+    const msg   = document.getElementById('con-msg').value.trim();
+
+    if (!name || !msg) {
+      showToast('⚠️ Please fill in your name and message');
+      return;
+    }
+
+    // In production: wire this to EmailJS with your service ID, template ID, and public key
+    // Example (uncomment and replace placeholders after setting up EmailJS):
+    /*
+    emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', {
+      from_name: name,
+      reply_to: email,
+      phone: document.getElementById('con-phone').value,
+      message: msg,
+    }).then(() => {
+      showToast('✅ Message sent! We\'ll reply within 24 hours.');
+    }).catch(() => showToast('❌ Something went wrong. Please try WhatsApp.'));
+    */
+
+    // Fallback: open WhatsApp with the query
+    const waMsg = encodeURIComponent(
+      `💬 *Query from Website*\n` +
+      `Name: ${name}\n` +
+      `Email: ${email || 'N/A'}\n` +
+      `Phone: ${document.getElementById('con-phone').value || 'N/A'}\n` +
+      `Message: ${msg}`
+    );
+    window.open(`https://wa.me/919876543210?text=${waMsg}`, '_blank');
+    showToast('✅ Opening WhatsApp to send your message!');
+  }
+
+  /* Smooth scroll active link highlight */
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a:not(.nav-cta)');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.getAttribute('id');
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === `#${current}` ? 'var(--green)' : '';
+    });
+  });
+
+  /* Scroll reveal animation */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.product-card, .why-card, .testimonial-card, .about-img').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
